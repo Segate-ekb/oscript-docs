@@ -1,0 +1,41 @@
+name: Тестирование
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    env:
+      LANG: ru_RU.UTF-8
+      LC_ALL: ru_RU.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Локаль
+        if: runner.os == 'Linux'
+        run: sudo locale-gen ru_RU.UTF-8
+
+      # тесты даты изменения создают временные репозитории и делают в них коммиты
+      - name: Имя для git
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - uses: otymko/setup-onescript@v1.5.1
+        with:
+          version: 2.2.1
+
+      - name: Зависимости
+        run: |
+          opm install opm
+          opm install -l --dev
+
+      - name: Тесты
+        run: bash tools/тесты.sh
