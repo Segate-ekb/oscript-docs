@@ -26,6 +26,9 @@
 	.docs-pager__link[rel="next"] { grid-column: 2; text-align: end; }
 }
 
+/* «Править эту страницу»: карандаш в одну строку с подписью. */
+.docs-edit { display: inline-flex; align-items: center; gap: var(--kit-space-2); }
+
 /* Меню документации — длинный список строк: строка ниже, чем в приложении. */
 .docs-menu { --nav-item-height: 40px; }
 
