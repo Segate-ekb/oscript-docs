@@ -8,4 +8,5 @@
 	.Тема(Кит.Тема("#00658b"))
 	.Значок("значок.svg")
 	.АдресПравки("https://github.com/Segate-ekb/oscript-docs/edit/main/docs")
-	.Ссылка("GitHub", "https://github.com/Segate-ekb/oscript-docs");
+	.Ссылка("GitHub", "https://github.com/Segate-ekb/oscript-docs")
+	.Версии("v*");
