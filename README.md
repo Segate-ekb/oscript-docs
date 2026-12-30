@@ -7,7 +7,7 @@
 ```sh
 opm install oscript-docs
 
-oscript-docs dev ./docs       # пишу и смотрю: поправили файл — обновили вкладку
+oscript-docs dev ./docs       # пишу и смотрю: вкладка обновляется сама
 oscript-docs build ./docs     # собрал: статические файлы в ./site
 oscript-docs preview ./site   # посмотрел собранное как есть
 oscript-docs check ./docs     # проверка ссылок, код выхода 1 при ошибках
