@@ -1,0 +1,42 @@
+/* Лист движка: только то, чего нет в oscript-ui, и только на его токенах. */
+
+/* «Назад» и «Дальше» под текстом: на телефоне друг под другом, шире — по краям. */
+.docs-pager {
+	display: grid;
+	gap: var(--kit-space-4);
+	margin-top: var(--kit-space-5);
+}
+.docs-pager__link {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kit-space-1);
+	padding: var(--kit-space-3) var(--kit-space-4);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium);
+	color: var(--md-sys-color-primary);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+.docs-pager__link:hover { background: var(--md-sys-color-surface-container); }
+.docs-pager__hint { font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); }
+.docs-pager__title { font: var(--md-sys-typescale-title-medium); }
+
+@media (min-width: 600px) {
+	.docs-pager { grid-template-columns: 1fr 1fr; }
+	.docs-pager__link[rel="next"] { grid-column: 2; text-align: end; }
+}
+
+/* Меню документации — длинный список строк: строка ниже, чем в приложении. */
+.nav--drawer { --nav-item-height: 40px; }
+
+/* Отступ под блоком кода: в прозе кита его нет. Второй класс — блок, раскрашенный shiki:
+ * подсветка заменяет тег pre своим, и поля со скруглением надо вернуть. */
+.prose pre { margin-bottom: var(--prose-gap); }
+.prose pre.shiki {
+	padding: 16px;
+	border-radius: var(--md-sys-shape-corner-medium);
+	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
+	letter-spacing: 0;
+	tab-size: 4;
+	overflow-x: auto;
+}
