@@ -7,24 +7,30 @@
 ```sh
 opm install oscript-docs
 
-oscript-docs serve ./docs     # тестовый сайт: поправили файл — обновили вкладку
-oscript-docs build ./docs     # статические файлы в ./site
+oscript-docs dev ./docs       # пишу и смотрю: поправили файл — обновили вкладку
+oscript-docs build ./docs     # собрал: статические файлы в ./site
+oscript-docs preview ./site   # посмотрел собранное как есть
 oscript-docs check ./docs     # проверка ссылок, код выхода 1 при ошибках
 ```
+
+Нужен OneScript 2.2.1 — и только там, где сайт пишут и собирают: готовый каталог раздаст любой
+веб-сервер.
 
 Документация — в [docs](docs/index.md), она же собирается этим движком.
 
 ## Разработка
 
 ```sh
-opm install -l oscript-ui@1.0.0-dev.1 && opm install -l oscript-md@0.3.0 && opm install -l asserts@1.6.2
+for p in oscript-ui@1.0.0-dev.1 oscript-md@0.3.0 winow@1.0.1 asserts@1.6.2 oneunit@0.5.2; do opm install -l $p; done
 
 bash tools/тесты.sh                                  # все тесты
-bash tools/oscript.sh src/cmd/main.os serve docs     # команда прямо из репозитория
+bash tools/oscript.sh src/cmd/main.os dev docs       # команда прямо из репозитория
 ```
 
 Состав библиотеки записан в `lib.config`: `src/модель` — страницы и меню, `src/текст` —
-markdown, `src/сайт` — настройка, облик и сборка, `src/приложение` — консольная команда.
+markdown, `src/сайт` — настройка, облик и сборка, `src/раздача` — ответы на
+адреса, `src/приложение` — консольная команда. Веб-сервер на winow лежит в `src/сервер` отдельно
+от библиотеки: его загружают только `dev` и `preview`.
 
 ## Лицензия
 
