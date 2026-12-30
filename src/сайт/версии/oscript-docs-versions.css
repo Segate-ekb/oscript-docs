@@ -1,0 +1,5 @@
+/* Переключатель версий: стрелка у кнопки стоит после подписи, а не перед ней, как значки кита. */
+.docs-version .btn { flex-direction: row-reverse; gap: 4px; padding: 0 8px 0 12px; }
+.docs-version .btn__icon { width: 24px; height: 24px; }
+/* Номеру с пометками «текущая, предварительная» в ширине меню кита тесно. */
+.docs-version .menu { --menu-width: 360px; }
