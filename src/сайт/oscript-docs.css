@@ -26,6 +26,26 @@
 	.docs-pager__link[rel="next"] { grid-column: 2; text-align: end; }
 }
 
+/* Поиск: выдача висит под полем и открыта, пока фокус внутри; без скрипта его нет. */
+.docs-search { position: relative; }
+.docs-search .search { --search-height: 48px; }
+.docs-search__results {
+	display: none;
+	position: absolute;
+	inset: calc(100% + var(--kit-space-2)) 0 auto;
+	max-height: min(560px, 70dvh);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+.docs-search:focus-within .docs-search__results:not([hidden]) { display: block; }
+.docs-search__results [role="status"] { padding: var(--kit-space-3) var(--kit-space-4) 0; }
+.docs-search__results mark { color: var(--md-sys-color-primary); background: none; font-weight: 700; }
+@media (scripting: none) { .docs-search { display: none; } }
+/* Вкладок много — прокручиваются они, а поле не сжимается в точку. */
+@media (min-width: 600px) { .top-bar__middle:has(.docs-search) { min-width: 240px; } }
+/* На телефоне поле стоит второй строкой шапки: якоря останавливаются под ней. */
+@media (max-width: 599.98px) { html:has(.docs-search) { --scaffold-header-height: 104px; } }
+
 /* «Править эту страницу»: карандаш в одну строку с подписью. */
 .docs-edit { display: inline-flex; align-items: center; gap: var(--kit-space-2); }
 

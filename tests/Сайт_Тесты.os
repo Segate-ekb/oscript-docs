@@ -186,7 +186,8 @@
 	Ожидаем.Что(Ошибки.Количество(), СтрСоединить(Ошибки, "; ")).Равно(0);
 	Пути = Новый ДокИсточник(Выход).Пути();
 	Ожидаем.Что(СтрСоединить(Пути, " ")).Равно("404.html"
-		+ " assets/oscript-docs.css assets/oscript-ui.css assets/oscript-ui.js index.html"
+		+ " assets/oscript-docs.css assets/oscript-docs.js assets/oscript-ui.css assets/oscript-ui.js"
+		+ " assets/search-index.js index.html"
 		+ " руководство/index.html руководство/глубже/темы.html руководство/старт.html"
 		+ " руководство/схема.svg свой.css справочник/команды.html");
 
