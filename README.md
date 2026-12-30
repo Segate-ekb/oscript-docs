@@ -5,7 +5,7 @@
 [oscript-ui](https://github.com/Segate-ekb/oscript-ui).
 
 ```sh
-opm install oscript-docs
+opm install oscript-docs@develop   # пока выходят dev-сборки, канал называют явно
 
 oscript-docs dev ./docs       # пишу и смотрю: вкладка обновляется сама
 oscript-docs build ./docs     # собрал: статические файлы в ./site

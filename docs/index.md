@@ -8,7 +8,7 @@
 там же, где код, читают на GitHub без сборки, а сайт собирает одна команда.
 
 ```sh
-opm install oscript-docs
+opm install oscript-docs@develop
 oscript-docs dev ./docs
 ```
 
