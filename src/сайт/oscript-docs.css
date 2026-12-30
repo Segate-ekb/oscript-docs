@@ -27,11 +27,11 @@
 }
 
 /* Меню документации — длинный список строк: строка ниже, чем в приложении. */
-.nav--drawer { --nav-item-height: 40px; }
+.docs-menu { --nav-item-height: 40px; }
 
 /* Отступ под блоком кода: в прозе кита его нет. Второй класс — блок, раскрашенный shiki:
  * подсветка заменяет тег pre своим, и поля со скруглением надо вернуть. */
-.prose pre { margin-bottom: var(--prose-gap); }
+.prose pre:is(:not([class]), .shiki) { margin-bottom: var(--prose-gap); }
 .prose pre.shiki {
 	padding: 16px;
 	border-radius: var(--md-sys-shape-corner-medium);
