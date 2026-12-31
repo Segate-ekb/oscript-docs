@@ -22,7 +22,7 @@ oscript-docs check ./docs     # проверка ссылок, код выход
 ## Разработка
 
 ```sh
-for p in oscript-ui@1.0.0-dev.1 oscript-md@0.4.0 winow@1.0.1 asserts@1.6.2 oneunit@0.5.2; do opm install -l $p; done
+for p in oscript-ui@1.0.0 oscript-md@0.4.0 winow@1.0.1 asserts@1.6.2 oneunit@0.5.2; do opm install -l $p; done
 
 bash tools/тесты.sh                                  # все тесты
 bash tools/oscript.sh src/cmd/main.os dev docs       # команда прямо из репозитория
